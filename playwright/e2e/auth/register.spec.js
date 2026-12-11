@@ -1,18 +1,18 @@
 import { test, expect } from "@playwright/test";
 import getUser from "../../support/factories/user";
-import { registerService } from "../../support/services/register";
+import { authService } from "../../support/services/auth";
 
 test.describe("POST /auth/register", () => {
-  let register;
+  let auth;
 
-  test.beforeEach(async ({ request }) => {
-    register = registerService(request);
+  test.beforeEach(({ request }) => {
+    auth = authService(request);
   });
 
-  test("deve cadastrar um novo usuário", async ({ request }) => {
+  test("deve cadastrar um novo usuário", async () => {
     const user = getUser();
 
-    const response = await register.createUser(user);
+    const response = await auth.createUser(user);
 
     expect(response.status()).toBe(201);
 
@@ -28,15 +28,13 @@ test.describe("POST /auth/register", () => {
     expect(responseBody.user).not.toHaveProperty("password");
   });
 
-  test("não deve cadastrar quando o email já estiver em uso", async ({
-    request,
-  }) => {
+  test("não deve cadastrar quando o email já estiver em uso", async () => {
     const user = getUser();
 
-    const preCondition = await register.createUser(user);
+    const preCondition = await auth.createUser(user);
     expect(preCondition.status()).toBe(201);
 
-    const response = await register.createUser(user);
+    const response = await auth.createUser(user);
     expect(response.status()).toBe(400);
 
     const responseBody = await response.json();
@@ -47,16 +45,14 @@ test.describe("POST /auth/register", () => {
     );
   });
 
-  test("não deve cadastrar quando o email for inválido", async ({
-    request,
-  }) => {
+  test("não deve cadastrar quando o email for inválido", async () => {
     const user = {
       name: "Leonardo Alves",
       email: "leonardoalves201510%gmail.com",
       password: "123456",
     };
 
-    const response = await register.createUser(user);
+    const response = await auth.createUser(user);
     expect(response.status()).toBe(400);
 
     const responseBody = await response.json();
@@ -66,15 +62,13 @@ test.describe("POST /auth/register", () => {
     );
   });
 
-  test("não deve cadastrar quando o nome não é informado", async ({
-    request,
-  }) => {
+  test("não deve cadastrar quando o nome não é informado", async () => {
     const user = {
       email: "leonardoalves201510%gmail.com",
       password: "123456",
     };
 
-    const response = await register.createUser(user);
+    const response = await auth.createUser(user);
     expect(response.status()).toBe(400);
 
     const responseBody = await response.json();
@@ -85,16 +79,14 @@ test.describe("POST /auth/register", () => {
     );
   });
 
-  test("não deve cadastrar quando o email não é informado", async ({
-    request,
-  }) => {
+  test("não deve cadastrar quando o email não é informado", async () => {
     const user = {
       name: "Leonardo Alves",
       password: "123456",
     };
 
-    const response = await register.createUser(user);
-    await register.createUser(user);
+    const response = await auth.createUser(user);
+    await auth.createUser(user);
     expect(response.status()).toBe(400);
 
     const responseBody = await response.json();
@@ -105,15 +97,13 @@ test.describe("POST /auth/register", () => {
     );
   });
 
-  test("não deve cadastrar quando a senha não é informado", async ({
-    request,
-  }) => {
+  test("não deve cadastrar quando a senha não é informado", async () => {
     const user = {
       name: "Leonardo Alves",
       email: "leonardoalves201510@gmail.com",
     };
 
-    const response = await register.createUser(user);
+    const response = await auth.createUser(user);
     expect(response.status()).toBe(400);
 
     const responseBody = await response.json();
