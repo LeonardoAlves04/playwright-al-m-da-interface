@@ -20,8 +20,8 @@ export const getUserWithLink = () => {
     email: faker.internet.email({ firstName, lastName }).toLowerCase(),
     password: "pwd123",
     link: {
-      original_url: "faker.internet.url()",
-      title: "faker.person.jobTitle()",
+      original_url: faker.internet.url(),
+      title: faker.person.jobTitle(),
     },
   };
 };
