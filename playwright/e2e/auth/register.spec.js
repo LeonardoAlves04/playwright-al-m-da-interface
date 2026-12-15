@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import getUser from "../../support/factories/user";
+import { getUser } from "../../support/factories/user";
 import { authService } from "../../support/services/auth";
 
 test.describe("POST /auth/register", () => {
