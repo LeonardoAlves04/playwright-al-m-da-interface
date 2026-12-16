@@ -1,15 +1,8 @@
-import { test, expect } from "@playwright/test";
-import { getUser } from "../../support/factories/user";
-import { authService } from "../../support/services/auth";
+import { test, expect } from "../../support/fixtures";
+import { getUser } from "../../support/factories/user.js";
 
 test.describe("POST /auth/register", () => {
-  let auth;
-
-  test.beforeEach(({ request }) => {
-    auth = authService(request);
-  });
-
-  test("deve cadastrar um novo usuário", async () => {
+  test("deve cadastrar um novo usuário", async ({ auth }) => {
     const user = getUser();
 
     const response = await auth.createUser(user);
@@ -28,7 +21,9 @@ test.describe("POST /auth/register", () => {
     expect(responseBody.user).not.toHaveProperty("password");
   });
 
-  test("não deve cadastrar quando o email já estiver em uso", async () => {
+  test("não deve cadastrar quando o email já estiver em uso", async ({
+    auth,
+  }) => {
     const user = getUser();
 
     const preCondition = await auth.createUser(user);
@@ -45,7 +40,7 @@ test.describe("POST /auth/register", () => {
     );
   });
 
-  test("não deve cadastrar quando o email for inválido", async () => {
+  test("não deve cadastrar quando o email for inválido", async ({ auth }) => {
     const user = {
       name: "Leonardo Alves",
       email: "leonardoalves201510%gmail.com",
@@ -62,7 +57,7 @@ test.describe("POST /auth/register", () => {
     );
   });
 
-  test("não deve cadastrar quando o nome não é informado", async () => {
+  test("não deve cadastrar quando o nome não é informado", async ({ auth }) => {
     const user = {
       email: "leonardoalves201510%gmail.com",
       password: "123456",
@@ -79,7 +74,9 @@ test.describe("POST /auth/register", () => {
     );
   });
 
-  test("não deve cadastrar quando o email não é informado", async () => {
+  test("não deve cadastrar quando o email não é informado", async ({
+    auth,
+  }) => {
     const user = {
       name: "Leonardo Alves",
       password: "123456",
@@ -97,7 +94,9 @@ test.describe("POST /auth/register", () => {
     );
   });
 
-  test("não deve cadastrar quando a senha não é informado", async () => {
+  test("não deve cadastrar quando a senha não é informado", async ({
+    auth,
+  }) => {
     const user = {
       name: "Leonardo Alves",
       email: "leonardoalves201510@gmail.com",

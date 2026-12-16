@@ -1,15 +1,8 @@
-import { test, expect } from "@playwright/test";
-import { authService } from "../../support/services/auth";
-import getUser from "../../support/factories/user";
+import { test, expect } from "../../support/fixtures";
+import { getUser } from "../../support/factories/user.js";
 
 test.describe("POST /auth/login", () => {
-  let auth;
-
-  test.beforeEach(({ request }) => {
-    auth = authService(request);
-  });
-
-  test("deve fazer login com sucesso", async () => {
+  test("deve fazer login com sucesso", async ({ auth }) => {
     const user = getUser();
 
     const respCreate = await auth.createUser(user);
@@ -28,7 +21,7 @@ test.describe("POST /auth/login", () => {
     expect(body.data.user).not.toHaveProperty("password");
   });
 
-  test("não deve fazer login com senha inválida", async () => {
+  test("não deve fazer login com senha inválida", async ({ auth }) => {
     const user = getUser();
 
     const respCreate = await auth.createUser(user);
@@ -42,7 +35,9 @@ test.describe("POST /auth/login", () => {
     expect(body).toHaveProperty("message", "Credenciais inválidas");
   });
 
-  test("não deve fazer login com email que não foi cadastrado", async () => {
+  test("não deve fazer login com email que não foi cadastrado", async ({
+    auth,
+  }) => {
     const user = {
       email: "joaoemailquenaoexiste@email.com.br",
       password: "123456",
@@ -55,7 +50,9 @@ test.describe("POST /auth/login", () => {
     expect(body).toHaveProperty("message", "Credenciais inválidas");
   });
 
-  test("não deve fazer login quando o email não é informado ", async () => {
+  test("não deve fazer login quando o email não é informado ", async ({
+    auth,
+  }) => {
     const user = {
       password: "123456",
     };
@@ -67,7 +64,9 @@ test.describe("POST /auth/login", () => {
     expect(body).toHaveProperty("message", "O campo 'Email' é obrigatório");
   });
 
-  test("não deve fazer login quando a senha não é informada", async () => {
+  test("não deve fazer login quando a senha não é informada", async ({
+    auth,
+  }) => {
     const user = {
       email: "leonardoalves201510@gmail.com",
     };

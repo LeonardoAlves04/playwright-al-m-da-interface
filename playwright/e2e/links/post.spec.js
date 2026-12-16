@@ -1,32 +1,18 @@
-import { test, expect } from "@playwright/test";
-import { authService } from "../../support/services/auth";
-import { linksService } from "../../support/services/links";
-
+import { test, expect } from "../../support/fixtures";
 import { getUserWithLink } from "../../support/factories/user";
 
 test.describe("POST /api/links", () => {
   const user = getUserWithLink();
 
-  let auth;
-  let link;
   let token;
 
-  test.beforeEach(async ({ request }) => {
-    auth = authService(request);
-    link = linksService(request);
-
+  test.beforeEach(async ({ auth }) => {
     await auth.createUser(user);
     token = await auth.getToken(user);
   });
 
-  test("deve encurtar um novo link", async ({ request }) => {
-    const auth = authService(request);
-    const link = linksService(request);
-
-    await auth.createUser(user);
-
-    const token = await auth.getToken(user);
-    const response = await link.createLink(user.link, token);
+  test("deve encurtar um novo link", async ({ links }) => {
+    const response = await links.createLink(user.link, token);
 
     expect(response.status()).toBe(201);
     const { data, message } = await response.json();
@@ -39,9 +25,9 @@ test.describe("POST /api/links", () => {
   });
 
   test("não deve encurtar quando a url original não é informada", async ({
-    request,
+    links,
   }) => {
-    const response = await link.createLink(
+    const response = await links.createLink(
       { ...user.link, original_url: "" },
       token,
     );
@@ -51,14 +37,16 @@ test.describe("POST /api/links", () => {
     expect(message).toBe("O campo 'OriginalURL' é obrigatório");
   });
 
-  test("não deve encurtar quando o título não é informado", async ({}) => {
-    const response = await link.createLink(
+  test("não deve encurtar quando o título não é informado", async ({
+    links,
+  }) => {
+    const response = await links.createLink(
       { ...user.link, title: null },
       token,
     );
 
     expect(response.status()).toBe(400);
     const { message } = await response.json();
-    expect(message).toBe("O campo 'OriginalURL' deve ser uma URL válida");
+    expect(message).toBe("O campo 'Title' é obrigatório");
   });
 });
