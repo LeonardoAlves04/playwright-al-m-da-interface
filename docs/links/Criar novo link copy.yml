@@ -1,0 +1,25 @@
+info:
+  name: Criar novo link copy
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:3333/api/links
+  body:
+    type: json
+    data: |-
+      {
+        "original_url": "https://www.exemplo.com/uma-url-muito-longa-que-precisa-ser-encurtada",
+        "title": "Exemplo de Site"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDFNOThRWFBUS05KRkI2MEFZVlMwUFI4S1kiLCJleHAiOjE3OTczMzg5MjQsImlhdCI6MTc5NzI1MjUyNH0.alV-GaO4xO_LOJFKv-XEEAqaLzbpFKbO9ug4suEEZmc
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
