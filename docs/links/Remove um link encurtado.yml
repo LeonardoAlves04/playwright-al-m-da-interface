@@ -1,0 +1,18 @@
+info:
+  name: Remove um link encurtado
+  type: http
+  seq: 3
+
+http:
+  method: DELETE
+  url: http://localhost:3333/api/links/
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMDFNOThRWFBUS05KRkI2MEFZVlMwUFI4S1kiLCJleHAiOjE3OTc1MzA2ODksImlhdCI6MTc5NzQ0NDI4OX0.sLhsY6pDbDyTNIeSQh06iM-NaCzMN4pzssRINxKBDZM
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
